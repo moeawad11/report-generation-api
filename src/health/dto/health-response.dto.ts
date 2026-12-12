@@ -1,4 +1,4 @@
-import type { HealthStatus } from '../models/health.model.js';
+import type { HealthStatus } from '../types/health.types.js';
 
 /** API contract for GET /health. Kept separate from the domain model so the two can evolve independently. */
 export class HealthResponseDto {

@@ -1,4 +1,4 @@
-/** Domain model: what the service knows about the app's health. Independent of HTTP. */
+/** What the service knows about the app's health. Independent of HTTP. */
 export type HealthState = 'ok';
 
 export interface HealthStatus {
