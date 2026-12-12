@@ -4,7 +4,7 @@
 
 This app's version of NestJS is likely newer than what you know. https://docs.nestjs.com/llms.txt indexes its documentation, with a markdown page per chapter.
 
-The official NestJS agent skills are installed with `npx @nestjs/skills add --agent all`, which also updates them: the mistakes agents make in Nest apps, with recipes checked on the released packages. An agent loads a skill when a task matches it.
+Project conventions (layering, validation, errors, testing, deployment) are in `docs/`; start at `docs/README.md`. For framework API details, use the Nest docs index above rather than memory.
 
 Nest has first-party packages for these, so check them before adding another library or writing your own:
 
@@ -27,6 +27,8 @@ A route handler can return a web `Response`, a `ReadableStream` or an async gene
 
 Nest's packages are ESM only, and this project is ESM too: relative imports end in `.js`, `__dirname` doesn't exist (use `import.meta.dirname`), and tests run on Vitest, so mocks are `vi.fn()`, not `jest.fn()`.
 
-In this project, `src/main.ts` only bootstraps the app (global pipe, shutdown hooks, listen on the validated `PORT`), `src/app.module.ts` composes infrastructure modules (`src/config`) and feature modules (`src/health`, and later `src/reports`, ...), and `src/common` holds cross-cutting pieces such as the global exception filter. Config comes only from `src/config` (zod-validated env, typed `appConfig` namespace). Each feature folder has its module at the root and `controllers/`, `services/`, `models/`, `dto/` (and `repositories/` later) subfolders. Tests live in `test/`: unit specs mirror `src/` under `test/unit/` as `*.spec.ts`, e2e tests are in `test/e2e/` as `*.e2e-spec.ts`; Vitest runs them (`npm test`, `npm run test:e2e`).
+In this project, `src/main.ts` only bootstraps the app (global pipe, shutdown hooks, listen on the validated `PORT`), `src/app.module.ts` composes infrastructure modules (`src/config`) and feature modules (`src/health`, and later `src/reports`, ...), and `src/common` holds cross-cutting pieces such as the global exception filter. Config comes only from `src/config` (zod-validated env, typed `appConfig` namespace). Each feature folder has its module at the root and `controllers/`, `services/`, `dto/`, `types/` (and `repositories/` later) subfolders; types and interfaces go in `types/` folders as `*.types.ts`, never inline in services, controllers or filters. Tests live in `test/`: unit specs mirror `src/` under `test/unit/` as `*.spec.ts`, e2e tests are in `test/e2e/` as `*.e2e-spec.ts`; Vitest runs them (`npm test`, `npm run test:e2e`).
+
+Keep `docs/` in step with code changes.
 
 When a task says how to test, follow it. When it says nothing, cover the behaviour you change with focused tests rather than adding broad e2e suites.

@@ -14,10 +14,8 @@ export const envSchema = z.object({
   APP_VERSION: z.string().min(1).default('0.0.1'),
 });
 
-export type Env = z.infer<typeof envSchema>;
-
 /** Used by ConfigModule's `validate` option. Returns the parsed (coerced + defaulted) env. */
-export function validateEnv(raw: Record<string, unknown>): Env {
+export function validateEnv(raw: Record<string, unknown>) {
   const result = envSchema.safeParse(raw);
   if (!result.success) {
     const details = result.error.issues

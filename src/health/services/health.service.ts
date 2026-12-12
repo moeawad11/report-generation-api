@@ -1,13 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { ConfigType } from '@nestjs/config';
 import { appConfig } from '../../config/app.config.js';
-import type { HealthStatus } from '../models/health.model.js';
+import type { AppConfig } from '../../config/types/app-config.types.js';
+import type { HealthStatus } from '../types/health.types.js';
 
 @Injectable()
 export class HealthService {
   constructor(
     @Inject(appConfig.KEY)
-    private readonly config: ConfigType<typeof appConfig>,
+    private readonly config: AppConfig,
   ) {}
 
   /**

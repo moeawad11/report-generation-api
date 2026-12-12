@@ -7,15 +7,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
-
-/** Single error body returned by every failing request. */
-export interface ErrorResponseBody {
-  statusCode: number;
-  error: string;
-  message: string | string[];
-  path: string;
-  timestamp: string;
-}
+import type { ErrorResponseBody } from '../types/error-response.types.js';
 
 /**
  * The one place that shapes error responses and logs unexpected errors.
