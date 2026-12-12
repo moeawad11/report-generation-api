@@ -5,7 +5,8 @@ Architecture and engineering guidelines for `report-generation-api`. The project
 Each document starts with a **Status** line:
 
 - **Applies now**: the code already follows it.
-- **Applies when ...**: a rule to follow as soon as that capability (database, auth, queues) is added.
+- **Applies when ...**: a rule to follow as soon as that capability (database, auth, queues, deployment) is added.
+- **Target**: where the project is heading; not in place yet.
 
 | Document | Covers |
 | --- | --- |
@@ -19,5 +20,8 @@ Each document starts with a **Status** line:
 | [security.md](security.md) | Secrets, tokens, headers, least privilege, logging hygiene |
 | [logging-observability.md](logging-observability.md) | Structured logs, health checks, metrics |
 | [testing.md](testing.md) | Test pyramid, tooling, quality gates |
-| [configuration-and-deployment.md](configuration-and-deployment.md) | Env config, containers, AWS deployment pitfalls |
+| [configuration.md](configuration.md) | Environment configuration and validation |
+| [infrastructure.md](infrastructure.md) | Terraform, IAM, secrets, networking |
+| [ci-cd.md](ci-cd.md) | Environments, pipeline stages, promotion |
+| [deployment.md](deployment.md) | Rollout strategies, health checks, rollback, ECS and Lambda pitfalls |
 | [git-and-review.md](git-and-review.md) | Commit conventions, review checklist, pitfalls to avoid |
