@@ -1,4 +1,4 @@
-import { Logger, StandardSchemaValidationPipe } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { appConfig } from './config/app.config.js';
@@ -7,7 +7,6 @@ import { appConfig } from './config/app.config.js';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  app.useGlobalPipes(new StandardSchemaValidationPipe());
   // Lets the app react to SIGTERM (ECS/EKS/Lambda-less containers) and close cleanly.
   app.enableShutdownHooks();
 

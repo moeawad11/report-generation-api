@@ -22,7 +22,8 @@
 ## Quality gates (before merge)
 
 ```
-npm run build        # type check + compile
+npm run build        # compile src/
+npm run typecheck    # type check src/ and test/ (build and Vitest skip test types)
 npm run lint         # oxlint
 npx prettier --check "src/**/*.ts" "test/**/*.ts"
 npm test

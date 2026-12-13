@@ -13,7 +13,7 @@
 
 ## Input validation
 
-- The global `StandardSchemaValidationPipe` is registered in `main.ts`. Every request body, query and param declares a zod schema: `@Body({ schema })`, `@Query({ schema })`, `@Param('id', { schema })`.
+- The global `StandardSchemaValidationPipe` is registered in `AppModule` (`APP_PIPE`), so e2e tests run it too. Every request body, query and param declares a zod schema: `@Body({ schema })`, `@Query({ schema })`, `@Param('id', { schema })`.
 - Define separate schemas per use case (create, update, query) in the feature's `dto/`. Don't reuse one shape for input, output and storage.
 - IDs use `z.uuid()`. Normalise case where clients may send upper case.
 - Numbers have explicit bounds (`.min()`, `.max()`). Path and query values arrive as strings, so use `z.coerce.number()`. Enums use `z.enum([...])`.
