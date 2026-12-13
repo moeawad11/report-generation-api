@@ -1,7 +1,8 @@
+import type { AppConfig } from '../../../../src/config/types/app-config.types.js';
 import { HealthService } from '../../../../src/health/services/health.service.js';
 
 describe('HealthService', () => {
-  const config = {
+  const config: AppConfig = {
     environment: 'test',
     port: 3000,
     serviceName: 'report-generation-api',
