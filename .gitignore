@@ -14,3 +14,5 @@
 *.tfstate.*
 *.tfplan
 .artifacts/
+# Generated Lambda packages
+*.zip
