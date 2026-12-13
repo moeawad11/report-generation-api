@@ -7,3 +7,10 @@
 *.log
 .DS_Store
 *.tsbuildinfo
+
+# Terraform (keep .terraform.lock.hcl tracked)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.artifacts/

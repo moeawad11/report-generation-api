@@ -10,7 +10,7 @@ terraform {
 }
 
 provider "aws" {
-  region = "eu-north-1"
+  region              = "eu-north-1"
   allowed_account_ids = ["258799746889"]
 }
 
@@ -26,7 +26,7 @@ output "caller_arn" {
 }
 
 output "caller_user" {
-    value = data.aws_caller_identity.current.user_id
+  value = data.aws_caller_identity.current.user_id
 }
 
 
