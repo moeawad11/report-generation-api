@@ -3,7 +3,7 @@ import { validateEnv } from './env.schema.js';
 
 /**
  * Typed `app` configuration namespace.
- * Inject with `@Inject(appConfig.KEY) config: ConfigType<typeof appConfig>`.
+ * Inject with `@Inject(appConfig.KEY) config: AppConfig`.
  * `process.env` is only read here, parsed and defaulted by `validateEnv`,
  * so services receive properly typed values (e.g. `port` is a number).
  */

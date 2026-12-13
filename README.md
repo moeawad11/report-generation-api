@@ -16,6 +16,7 @@ npm run start:dev        # http://localhost:3000/health
 | `npm run build` / `npm run start:prod` | Compile to `dist/` and run it |
 | `npm test` | Unit tests (`test/unit/**/*.spec.ts`) |
 | `npm run test:e2e` | End-to-end tests (`test/e2e/*.e2e-spec.ts`) |
+| `npm run typecheck` | Type check `src/` and `test/` |
 | `npm run lint` / `npm run format` | oxlint / prettier |
 
 ## API
@@ -30,10 +31,10 @@ Full rules and engineering guidelines are in [docs/](docs/README.md).
 
 ```
 src/
-├── main.ts                      Bootstrap only: create app, global pipe, shutdown hooks, listen
-├── app.module.ts                Composition root: infrastructure + feature modules, APP_FILTER
+├── main.ts                      Bootstrap only: create app, shutdown hooks, listen
+├── app.module.ts                Composition root: infrastructure + feature modules, APP_FILTER, APP_PIPE
 ├── config/                      Infrastructure: env validation (zod) + typed appConfig namespace
-│   └── types/                   Env, AppConfig
+│   └── types/                   AppConfig
 ├── common/                      Cross-cutting building blocks
 │   ├── filters/                 One exception filter = one error body
 │   └── types/                   ErrorResponseBody
