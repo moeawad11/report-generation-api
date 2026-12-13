@@ -25,3 +25,17 @@ Each document starts with a **Status** line:
 | [ci-cd.md](ci-cd.md) | Environments, pipeline stages, promotion |
 | [deployment.md](deployment.md) | Rollout strategies, health checks, rollback, ECS and Lambda pitfalls |
 | [git-and-review.md](git-and-review.md) | Commit conventions, review checklist, pitfalls to avoid |
+
+## Where code lives
+
+| Folder | Contains | Built by | Deployed to |
+| --- | --- | --- | --- |
+| `src/` | The NestJS app: modules, controllers, services, DTOs, types | `npm run build` (Nest CLI) | Runs locally today; the container or Lambda target comes later |
+| `lambda/` | Standalone Lambda handlers, with no Nest dependencies (for example `health.ts`) | esbuild, into `.artifacts/` | AWS Lambda, through Terraform |
+| `infra/` | Terraform root module: providers, IAM, Lambda, API Gateway | `terraform plan` / `apply` | AWS |
+| `.artifacts/` | Generated files only (`health.mjs`, `health.zip`), never committed | esbuild and `archive_file` | Read by Terraform |
+| `test/` | Unit specs (`unit/`, mirroring `src/`) and e2e specs (`e2e/`) | Vitest | n/a |
+
+**Lambda build flow:** `lambda/health.ts` → esbuild → `.artifacts/health.mjs` → `archive_file` → `.artifacts/health.zip` → `aws_lambda_function`. Terraform hashes the ZIP (`source_code_hash`), so a code change shows as an in-place update on the next plan.
+
+**Naming:** Lambda handlers in `lambda/` are standalone and must not import from `src/`. Each Lambda gets its own file, and the file's exported `handler` function is what the Terraform `handler` setting names.
