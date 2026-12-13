@@ -25,13 +25,13 @@ Controller  ->  Service (application)  ->  Repository / SDK client (infrastructu
 
 ```
 src/
-├── main.ts                     Bootstrap only: create app, global pipe, shutdown hooks, listen
-├── app.module.ts               Composition root: infrastructure + feature modules, APP_FILTER
+├── main.ts                     Bootstrap only: create app, shutdown hooks, listen
+├── app.module.ts               Composition root: infrastructure + feature modules, APP_FILTER, APP_PIPE
 ├── config/                     Infrastructure: env validation + typed config
 │   ├── app-config.module.ts
 │   ├── app.config.ts           registerAs('app') namespace; the only place reading process.env
 │   ├── env.schema.ts           zod schema, validated at boot
-│   └── types/                  Env, AppConfig
+│   └── types/                  AppConfig
 ├── common/                     Cross-cutting building blocks (no business rules)
 │   ├── filters/                One exception filter = one error body
 │   └── types/                  ErrorResponseBody
@@ -63,7 +63,7 @@ docs/                           This folder
 
 ```
 HTTP request
-  -> global pipe (StandardSchemaValidationPipe validates @Body/@Query/@Param schemas)
+  -> global pipe, APP_PIPE (StandardSchemaValidationPipe validates @Body/@Query/@Param schemas)
   -> controller (maps input, calls one service method, maps result to DTO)
   -> service (rules, orchestration)
   -> repository / AWS SDK wrapper
