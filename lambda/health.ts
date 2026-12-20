@@ -1,9 +1,8 @@
-export const handler = async (event: { routeKey?: string }) => {
+import type { APIGatewayProxyEventV2 } from 'aws-lambda';
+import { json } from './http.js';
+
+export const handler = async (event: APIGatewayProxyEventV2) => {
   console.log(`Route: ${event.routeKey}`);
 
-  return {
-    statusCode: 200,
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ status: 'ok' }),
-  };
+  return json(200, { status: 'ok' });
 };
