@@ -10,5 +10,5 @@ resource "aws_dynamodb_table" "reports" {
 }
 
 output "reports_table_name" {
-  value = aws_dynamodb_table.reports_table.name
+  value = aws_dynamodb_table.reports.name
 }

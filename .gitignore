@@ -16,3 +16,6 @@
 .artifacts/
 # Generated Lambda packages
 *.zip
+
+infra/item.json
+infra/key.json
