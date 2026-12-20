@@ -106,6 +106,11 @@ const createReport = async (event: APIGatewayProxyEventV2) => {
         errorName,
       }),
     );
+
+    if (errorName === 'ConditionalCheckFailedException') {
+      return json(409, { message: 'Report could not be created' });
+    }
+
     return json(500, { message: 'Internal server error' });
   }
 
