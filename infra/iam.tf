@@ -44,5 +44,4 @@ resource "aws_iam_role_policy" "reports_dynamodb" {
   name   = "report-generation-reports-dynamodb"
   role   = aws_iam_role.reports_execution.id
   policy = data.aws_iam_policy_document.reports_dynamodb.json
-
 }
