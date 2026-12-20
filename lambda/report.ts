@@ -1,5 +1,9 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
-import { DynamoDBDocumentClient, PutCommand } from '@aws-sdk/lib-dynamodb';
+import {
+  DynamoDBDocumentClient,
+  PutCommand,
+  GetCommand,
+} from '@aws-sdk/lib-dynamodb';
 import type { APIGatewayProxyEventV2 } from 'aws-lambda';
 import { randomUUID } from 'node:crypto';
 import { json } from './http.js';
@@ -13,11 +17,44 @@ if (!tableName) {
   console.error('Missing configuration: REPORTS_TABLE_NAME is not set');
 }
 
-export const handler = async (event: APIGatewayProxyEventV2) => {
-  if (event.routeKey !== 'POST /reports') {
-    return json(404, { message: 'Not found' });
+const getReport = async (event: APIGatewayProxyEventV2) => {
+  if (!tableName) {
+    return json(500, { message: 'Internal server error' });
   }
 
+  const reportId = event.pathParameters?.id;
+
+  if (!reportId) {
+    return json(400, { message: 'Missing report id' });
+  }
+
+  try {
+    const { Item } = await documentClient.send(
+      new GetCommand({
+        TableName: tableName,
+        Key: { reportId },
+        ConsistentRead: true,
+      }),
+    );
+
+    if (!Item) return json(404, { message: 'Item not found' });
+
+    return json(200, Item);
+  } catch (error) {
+    const errorName = error instanceof Error ? error.name : 'UnknownError';
+    console.error(
+      JSON.stringify({
+        route: event.routeKey,
+        requestId: event.requestContext.requestId,
+        operation: 'GetItem',
+        errorName,
+      }),
+    );
+    return json(500, { message: 'Internal server error' });
+  }
+};
+
+const createReport = async (event: APIGatewayProxyEventV2) => {
   if (!tableName) {
     return json(500, { message: 'Internal server error' });
   }
@@ -73,4 +110,15 @@ export const handler = async (event: APIGatewayProxyEventV2) => {
   }
 
   return json(201, report);
+};
+
+export const handler = async (event: APIGatewayProxyEventV2) => {
+  switch (event.routeKey) {
+    case 'POST /reports':
+      return createReport(event);
+    case 'GET /reports/{id}':
+      return getReport(event);
+    default:
+      return json(404, { message: 'Not found' });
+  }
 };
