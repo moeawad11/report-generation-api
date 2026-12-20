@@ -31,6 +31,12 @@ resource "aws_apigatewayv2_route" "reports_post" {
   target    = "integrations/${aws_apigatewayv2_integration.reports_integration.id}"
 }
 
+resource "aws_apigatewayv2_route" "reports_get" {
+  api_id    = aws_apigatewayv2_api.api_gateway.id
+  route_key = "GET /reports/{id}"
+  target    = "integrations/${aws_apigatewayv2_integration.reports_integration.id}"
+}
+
 resource "aws_apigatewayv2_stage" "api_stage" {
   api_id      = aws_apigatewayv2_api.api_gateway.id
   name        = "dev"
@@ -51,6 +57,14 @@ resource "aws_lambda_permission" "reports_post_invoke" {
   function_name = aws_lambda_function.reports.function_name
   principal     = "apigateway.amazonaws.com"
   source_arn    = "${aws_apigatewayv2_api.api_gateway.execution_arn}/*/POST/reports"
+}
+
+resource "aws_lambda_permission" "reports_get_invoke" {
+  statement_id  = "AllowApiGatewayGetReports"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.reports.function_name
+  principal     = "apigateway.amazonaws.com"
+  source_arn    = "${aws_apigatewayv2_api.api_gateway.execution_arn}/*/GET/reports/*"
 }
 
 output "health_url" {
