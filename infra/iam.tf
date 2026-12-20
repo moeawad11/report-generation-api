@@ -34,8 +34,8 @@ resource "aws_iam_role_policy_attachment" "report_logs" {
 
 data "aws_iam_policy_document" "reports_dynamodb" {
   statement {
-    effect   = "Allow"
-    actions  = ["dynamodb:PutItem", "dynamodb:GetItem"]
+    effect    = "Allow"
+    actions   = ["dynamodb:PutItem", "dynamodb:GetItem"]
     resources = [aws_dynamodb_table.reports.arn]
   }
 }
